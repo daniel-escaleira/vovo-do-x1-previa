@@ -45,9 +45,6 @@
   .fichas { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 }
 
-/* ---------- Duplas (lista sobre fundo lima) ---------- */
-.duplas dt { font-size: clamp(1.9rem, 5vw, 2.6rem); }
-
 /* ---------- Primeira cena ---------- */
 .filme__grade { display: grid; gap: 3rem; }
 .filme__clipe { width: min(100%, 19rem); justify-self: center; order: 2; }
@@ -59,6 +56,8 @@
 .roteiro p { max-width: 34em; opacity: .9; }
 .roteiro em { font-style: italic; color: var(--lima); }
 .filme .fonte-dado { margin-top: 1.25rem; }
+/* Vem logo depois das fichas, também em fundo verde: uma margem só entre as duas. */
+.elenco-fichas + .filme { padding-top: 0; }
 @media (min-width: 60rem) {
   .filme__grade { grid-template-columns: .55fr 1.45fr; gap: 5rem; align-items: start; }
   .filme__clipe { position: sticky; top: calc(var(--topo-altura) + 2rem); justify-self: start; order: 0; }
@@ -74,6 +73,34 @@
 @media (min-width: 60rem) { .formatos--quadros .formato { grid-row: span 4; } }
 .formato .sem-caixa { text-transform: none; }
 .formato .sem-caixa em { color: var(--lima); }
+
+/* ---------- Formulário de interesse (Parcerias) ---------- */
+.interesse { scroll-margin-top: var(--topo-altura); }
+.interesse__grade { display: grid; gap: 1rem; }
+.interesse .secao__cabeca { margin-bottom: 1.5rem; }
+.interesse__corpo { display: grid; gap: 1.5rem; }
+.form { display: grid; gap: 1.25rem; justify-items: start; }
+.form__linha { display: grid; gap: 1.25rem; width: 100%; }
+.campo { display: grid; gap: .45rem; width: 100%; }
+.campo label { font-weight: 600; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; }
+.campo label small { font-weight: 400; letter-spacing: 0; text-transform: none; opacity: .75; font-size: .875rem; }
+.campo > small { font-size: .875rem; opacity: .75; }
+.campo input, .campo select, .campo textarea {
+  font: inherit; color: var(--verde); background: #FFFDF6; width: 100%;
+  border: 2px solid var(--verde); border-radius: 0; padding: .75rem .9rem; min-height: 3.25rem;
+}
+.campo textarea { min-height: 9.5rem; resize: vertical; line-height: 1.5; }
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; border-radius: 0; }
+.form button, .form__retorno button { cursor: pointer; }
+.form__nota { font-size: .9375rem; opacity: .8; max-width: 36em; }
+.form__retorno { display: grid; gap: .9rem; padding: 1.5rem; border: 2px solid var(--verde); background: #FFFDF6; }
+.form__retorno[hidden] { display: none; }
+.form__retorno pre { margin: 0; padding: 1rem; background: rgba(16, 27, 24, .07); font: inherit; font-size: .9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (min-width: 40rem) { .form__linha { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 60rem) {
+  .interesse__grade { grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: start; }
+  .interesse .secao__cabeca { margin-bottom: 0; position: sticky; top: calc(var(--topo-altura) + 2rem); }
+}
 
 /* ---------- Redes ---------- */
 .redes { display: grid; border-top: 2px solid currentColor; }

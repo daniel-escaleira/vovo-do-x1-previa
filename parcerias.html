@@ -18,6 +18,7 @@
 <link rel="preload" href="assets/fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/internas.css">
 </head>
 <body class="pagina-parcerias">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -50,7 +51,7 @@
     <p class="etiqueta" data-entra>Parcerias</p>
     <h1 class="titulo-xl" data-entra style="--atraso:.08s">Sua marca entra no <span class="lima">jogo.</span></h1>
     <p class="lead" data-entra style="--atraso:.16s">O Vovô joga e cria conteúdo no ambiente do X1 e da várzea no Rio. Uma ação ganha sentido quando o produto, o evento ou o convidado participa de uma situação que o público entende.</p>
-    <a class="botao botao--lima" href="mailto:contato@vovodox1.com.br?subject=Parceria%20com%20o%20Vov%C3%B4%20do%20X1" data-entra style="--atraso:.24s">Mandar proposta <span class="seta" aria-hidden="true">→</span></a>
+    <a class="botao botao--lima" href="#interesse" data-entra style="--atraso:.24s">Preencher o formulário <span class="seta" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -59,18 +60,18 @@
     <dl class="numeros">
       <div data-entra>
         <dt>seguidores no Instagram</dt>
-        <dd>53 mil</dd>
+        <dd>+53 mil</dd>
       </div>
       <div data-entra style="--atraso:.08s">
-        <dt>visualizações no Instagram em 30 dias</dt>
-        <dd>2,6 milhões</dd>
+        <dt>views no Instagram em 30 dias</dt>
+        <dd>+2,8 milhões</dd>
       </div>
       <div data-entra style="--atraso:.16s">
         <dt>seguidores no Facebook</dt>
-        <dd>5 mil</dd>
+        <dd>+5 mil</dd>
       </div>
     </dl>
-    <p class="fonte-dado" data-entra>Fonte: painéis profissionais do Instagram e do Facebook, consulta em 25/11/2026. Visualizações dos 30 dias até 24/11/2026, somando alcance orgânico e impulsionado.</p>
+    <p class="fonte-dado" data-entra>Fonte: painéis profissionais do Instagram e do Facebook. Views em 30 dias, somando alcance orgânico e impulsionado.</p>
   </div>
 </section>
 
@@ -194,10 +195,74 @@
   </div>
 </section>
 
+<section class="secao secao--clara interesse" id="interesse">
+  <div class="caixa interesse__grade">
+    <div class="secao__cabeca">
+      <p class="etiqueta" data-entra>Formulário de interesse</p>
+      <h2 class="titulo-l" data-entra>Conta a sua <span class="coral">ideia.</span></h2>
+      <p class="lead" data-entra>Preenche o básico da proposta. A equipe do Vovô lê e responde com um caminho.</p>
+      <p class="form__nota" data-entra>Ação com casa de aposta, cassino, sorteio ou rifa não segue.</p>
+    </div>
+
+    <div class="interesse__corpo">
+      <form class="form" data-interesse data-destino="contato@vovodox1.com.br" action="mailto:contato@vovodox1.com.br" method="post" enctype="text/plain" data-entra>
+        <div class="form__linha">
+          <p class="campo">
+            <label for="int-nome">Seu nome</label>
+            <input id="int-nome" name="Nome" type="text" autocomplete="name" maxlength="80" required>
+          </p>
+          <p class="campo">
+            <label for="int-marca">Marca ou empresa</label>
+            <input id="int-marca" name="Marca" type="text" autocomplete="organization" maxlength="80" required>
+          </p>
+        </div>
+        <div class="form__linha">
+          <p class="campo">
+            <label for="int-formato">Formato de interesse</label>
+            <select id="int-formato" name="Formato">
+              <option>Ainda não sei</option>
+              <option>Desafio</option>
+              <option>Vovô Testou</option>
+              <option>Evento</option>
+              <option>Embaixador</option>
+            </select>
+          </p>
+          <p class="campo">
+            <label for="int-quando">Data ou período <small>(se já tiver)</small></label>
+            <input id="int-quando" name="Quando" type="text" maxlength="60">
+          </p>
+        </div>
+        <p class="campo">
+          <label for="int-link">Site ou perfil da marca <small>(opcional)</small></label>
+          <input id="int-link" name="Link" type="text" inputmode="url" autocomplete="url" maxlength="120">
+        </p>
+        <p class="campo">
+          <label for="int-ideia">A ideia</label>
+          <textarea id="int-ideia" name="Ideia" rows="6" maxlength="1200" required aria-describedby="int-ideia-dica"></textarea>
+          <small id="int-ideia-dica">O objetivo da marca, o que você imagina e a estrutura que tem disponível.</small>
+        </p>
+        <button class="botao botao--escuro" type="submit">Enviar interesse <span class="seta" aria-hidden="true">→</span></button>
+        <p class="form__nota">O botão abre o seu aplicativo de e-mail com a mensagem pronta para <b>contato@vovodox1.com.br</b>. O site não guarda o que você escreveu.</p>
+      </form>
+
+      <div class="form__retorno" data-interesse-retorno tabindex="-1" role="status" hidden>
+        <h3 class="titulo-m">Falta só enviar.</h3>
+        <p>Se o seu aplicativo de e-mail abriu com a mensagem pronta, confere e manda.</p>
+        <p>Não abriu? Copia a mensagem abaixo e manda para <b>contato@vovodox1.com.br</b>.</p>
+        <pre data-interesse-texto></pre>
+        <div class="botoes">
+          <button class="botao botao--escuro botao--p" type="button" data-interesse-copiar>Copiar mensagem</button>
+          <a class="botao botao--contorno botao--p" href="mailto:contato@vovodox1.com.br" data-interesse-abrir>Abrir o e-mail de novo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="chamada">
   <div class="caixa">
-    <h2 class="titulo-l" data-entra>Vamos desenhar essa jogada?</h2>
-    <p class="lead" data-entra>Conta o objetivo da marca, a data e o que você imagina. A equipe do Vovô responde com um caminho.</p>
+    <h2 class="titulo-l" data-entra>Prefere escrever direto?</h2>
+    <p class="lead" data-entra>O e-mail da equipe é o mesmo do formulário. Manda o objetivo da marca, a data e o que você imagina.</p>
     <div class="botoes" data-entra>
       <a class="botao botao--escuro" href="mailto:contato@vovodox1.com.br?subject=Parceria%20com%20o%20Vov%C3%B4%20do%20X1">contato@vovodox1.com.br</a>
       <a class="botao botao--contorno" href="contato.html">Outros contatos <span class="seta" aria-hidden="true">→</span></a>
@@ -244,5 +309,6 @@
 </footer>
 
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/interesse.js" defer></script>
 </body>
 </html>
