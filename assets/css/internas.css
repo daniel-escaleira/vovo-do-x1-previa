@@ -1,0 +1,106 @@
+/* Vovô do X1 — A Tropinha, Lances e Contato
+   Usa as cores e os componentes de base.css. */
+
+.cartoes--3 { grid-template-columns: 1fr; }
+@media (min-width: 60rem) { .cartoes--3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Capa com cena (Tropinha) ---------- */
+.capa--tropinha .caixa + .caixa { display: block; margin-top: clamp(2.25rem, 6vw, 4rem); }
+.cena img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 40%; border: 2px solid var(--lima); }
+.cena figcaption { margin-top: .65rem; font-size: .875rem; opacity: .75; }
+@media (min-width: 60rem) { .cena img { aspect-ratio: 1600 / 914; } }
+
+/* ---------- Fichas do elenco ---------- */
+.fichas { display: grid; gap: 1.25rem; }
+.ficha { background: var(--branco); color: var(--verde); display: grid; grid-template-rows: auto 1fr; }
+.ficha__arte { position: relative; isolation: isolate; background: var(--branco); overflow: hidden; border-bottom: 2px solid var(--verde); }
+.ficha__arte::before {
+  content: ""; position: absolute; z-index: -1; width: 82%; aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid var(--linha-clara); left: 50%; bottom: -34%; transform: translateX(-50%);
+}
+.ficha__arte img { width: 100%; height: clamp(17rem, 78vw, 22rem); object-fit: contain; object-position: 50% 100%; mix-blend-mode: multiply; }
+.ficha__texto { display: grid; gap: .8rem; align-content: start; padding: 1.5rem 1.4rem 1.75rem; }
+.ficha .etiqueta { color: var(--oliva); }
+.fala {
+  margin: .35rem 0 0; padding-left: .9rem; border-left: 3px solid var(--coral);
+  font-family: var(--titulo); font-weight: 800; font-style: italic; font-size: 1.5rem; line-height: 1.05;
+}
+.fala::before { content: "“"; }
+.fala::after { content: "”"; }
+.fala--cena::before, .fala--cena::after { content: none; }
+.elenco-fichas .fonte-dado { margin-top: 2rem; }
+
+@media (min-width: 40rem) {
+  .fichas { grid-template-columns: repeat(2, 1fr); }
+  .ficha--destaque { grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: .85fr 1.15fr; }
+  .ficha--destaque { border-top: 6px solid var(--lima); }
+  .ficha--destaque .ficha__arte { border-bottom: 0; border-right: 2px solid var(--verde); }
+  .ficha--destaque .ficha__arte img { height: 100%; min-height: 24rem; max-height: 32rem; }
+  .ficha--destaque .ficha__texto { align-content: center; padding: clamp(1.75rem, 4vw, 3.5rem); gap: 1rem; }
+  .ficha--destaque .ficha__texto p:not(.etiqueta) { max-width: 30em; }
+  .ficha--destaque .fala { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+  .ficha__arte img { height: 20rem; }
+}
+@media (min-width: 60rem) {
+  .fichas { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+}
+
+/* ---------- Duplas (lista sobre fundo lima) ---------- */
+.duplas dt { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+
+/* ---------- Primeira cena ---------- */
+.filme__grade { display: grid; gap: 3rem; }
+.filme__clipe { width: min(100%, 19rem); justify-self: center; order: 2; }
+.filme__clipe video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--verde-claro); border: 2px solid var(--lima); }
+.filme__clipe figcaption { margin-top: .65rem; font-size: .875rem; opacity: .75; }
+.roteiro { display: grid; counter-reset: cena; border-top: 1px solid var(--linha-escura); }
+.roteiro li { counter-increment: cena; display: grid; grid-template-columns: 3.25rem 1fr; gap: .35rem 1rem; padding-block: 1.35rem; border-bottom: 1px solid var(--linha-escura); }
+.roteiro li::before { content: "0" counter(cena); grid-row: span 2; font-family: var(--titulo); font-weight: 800; font-size: 1.5rem; line-height: 1.3; color: var(--lima); }
+.roteiro p { max-width: 34em; opacity: .9; }
+.roteiro em { font-style: italic; color: var(--lima); }
+.filme .fonte-dado { margin-top: 1.25rem; }
+@media (min-width: 60rem) {
+  .filme__grade { grid-template-columns: .55fr 1.45fr; gap: 5rem; align-items: start; }
+  .filme__clipe { position: sticky; top: calc(var(--topo-altura) + 2rem); justify-self: start; order: 0; }
+}
+
+/* ---------- Capa com foto (Lances) ---------- */
+.capa--foto { background: var(--verde) url("../img/quadra-noite.jpg") center 60% / cover no-repeat; min-height: min(88vh, 44rem); display: grid; align-items: end; }
+.capa--foto::before { content: none; }
+.capa--foto::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(16, 27, 24, .72) 0%, rgba(16, 27, 24, .55) 40%, rgba(16, 27, 24, .96) 100%); }
+
+/* ---------- Quadros ---------- */
+.formato__pergunta { margin-top: .35rem; padding-top: .85rem; border-top: 1px solid var(--linha-escura); font-style: italic; opacity: .85; }
+.formato .sem-caixa { text-transform: none; }
+.formato .sem-caixa em { color: var(--lima); }
+
+/* ---------- Redes ---------- */
+.redes { display: grid; border-top: 2px solid currentColor; }
+.redes a {
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .25rem 1rem;
+  padding-block: 1.25rem; border-bottom: 1px solid var(--linha-clara); text-decoration: none;
+}
+.secao:not(.secao--clara):not(.secao--lima) .redes a { border-bottom-color: var(--linha-escura); }
+.redes b { grid-column: 1; grid-row: 1; font-family: var(--titulo); font-weight: 800; font-size: clamp(2.1rem, 7vw, 3.5rem); line-height: 1; text-transform: uppercase; }
+.redes .seta { grid-column: 2; grid-row: 1; align-self: center; font-family: var(--titulo); font-weight: 800; font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1; transition: transform .18s ease; }
+.redes small { grid-column: 1 / -1; grid-row: 2; font-size: 1rem; opacity: .8; max-width: 34em; }
+.redes a:hover b { color: var(--coral); }
+.secao:not(.secao--clara):not(.secao--lima) .redes a:hover b { color: var(--lima); }
+.redes a:hover .seta { transform: translateX(6px); }
+@media (min-width: 60rem) {
+  .redes a { grid-template-columns: 1fr 1.2fr auto; gap: 3rem; }
+  .redes small { grid-column: 2; grid-row: 1; }
+  .redes .seta { grid-column: 3; }
+}
+
+/* ---------- Assuntos (Contato) ---------- */
+.assuntos .cartao { gap: .85rem; padding-bottom: 1.75rem; }
+.assuntos .cartao .botao, .assuntos .cartao .link-seta { justify-self: start; margin-top: .5rem; }
+.assuntos .cartao p:last-of-type { max-width: 30em; }
+.endereco { font-family: var(--titulo); font-weight: 800; font-size: clamp(1.9rem, 7.2vw, 4.5rem); line-height: 1; text-decoration: none; overflow-wrap: anywhere; }
+.endereco:hover { color: var(--lima); text-decoration: underline; text-underline-offset: .12em; text-decoration-thickness: 3px; }
+.direto { display: grid; gap: 1.25rem; justify-items: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .redes .seta { transition: none; }
+}
