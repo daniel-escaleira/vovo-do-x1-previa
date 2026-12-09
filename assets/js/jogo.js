@@ -1,4 +1,4 @@
-// Derruba o Vovô — X1 em três rodadas.
+// Vai encarar? — X1 em três rodadas contra o Vovô.
 // Canvas 2D, sem dependências. Campo lógico de 360 × 560, escalado para a tela.
 (function () {
   'use strict';
@@ -50,7 +50,7 @@
   };
   const FINAL = {
     '3-0': 'Três a zero? Tá brabo. Respeita o Vovô… mas foi bonito.',
-    '2-1': 'Derrubou, mas foi na última bola. Gostei do jogo.',
+    '2-1': 'Ganhou, mas foi na última bola. Gostei do jogo.',
     '1-2': 'Essa o Vovô levou. Pega la vision e pede a revanche.',
     '0-3': 'Hoje o Vovô passeou. Volta pra revanche, tropa.'
   };
@@ -220,7 +220,7 @@
     acoes.push({ rotulo: 'Seguir @vovodox1', seta: true, classe: 'link-seta', href: 'https://www.instagram.com/vovodox1/', externo: true });
     abrirPainel({
       etiqueta: 'Apito final',
-      titulo: venceu ? ['Derrubou', 'o Vovô.'] : ['O Vovô', 'segurou.'],
+      titulo: venceu ? ['Ganhou', 'do Vovô.'] : ['O Vovô', 'segurou.'],
       cor: venceu ? 'lima' : 'coral',
       placar: placar,
       fala: FINAL[jogo.voce + '-' + jogo.vovo],
@@ -243,7 +243,7 @@
     });
   }
 
-  function nomeDoCartao() { return (jogo.voce > jogo.vovo ? 'derrubei-o-vovo-' : 'x1-com-o-vovo-') + jogo.voce + 'x' + jogo.vovo + '.png'; }
+  function nomeDoCartao() { return (jogo.voce > jogo.vovo ? 'ganhei-do-vovo-' : 'x1-com-o-vovo-') + jogo.voce + 'x' + jogo.vovo + '.png'; }
   function resumoDosDribles() {
     const partes = [];
     if (jogo.canetas) partes.push(jogo.canetas + (jogo.canetas === 1 ? ' caneta' : ' canetas'));
@@ -258,8 +258,8 @@
     const endereco = location.origin + location.pathname;
     navigator.share({
       files: [cartao.arquivo],
-      title: 'Derruba o Vovô',
-      text: (venceu ? 'Derrubei o Vovô do X1 por ' + placar + '.' : 'O Vovô do X1 me segurou: ' + placar + '.') + ' Vem tentar: ' + endereco
+      title: 'Vai encarar?',
+      text: (venceu ? 'Ganhei do Vovô do X1 por ' + placar + '.' : 'O Vovô do X1 me segurou: ' + placar + '.') + ' Vai encarar? ' + endereco
     }).catch(() => { /* a pessoa desistiu de compartilhar */ });
   }
 
@@ -844,11 +844,11 @@
     g.textBaseline = 'alphabetic'; g.textAlign = 'left';
     g.fillStyle = COR.lima; g.font = '600 30px "Barlow", sans-serif';
     if ('letterSpacing' in g) g.letterSpacing = '5px';
-    g.fillText('DERRUBA O VOVÔ · X1 EM 3 RODADAS', 112, 340);
+    g.fillText('VAI ENCARAR? · X1 EM 3 RODADAS', 112, 340);
     if ('letterSpacing' in g) g.letterSpacing = '0px';
 
-    const linha1 = venceu ? 'DERRUBEI' : 'O VOVÔ';
-    const linha2 = venceu ? 'O VOVÔ.' : 'ME SEGUROU.';
+    const linha1 = venceu ? 'GANHEI' : 'O VOVÔ';
+    const linha2 = venceu ? 'DO VOVÔ.' : 'ME SEGUROU.';
     caber(linha1, '800', 216, 860); g.fillStyle = COR.branco; g.fillText(linha1, 104, 540);
     caber(linha2, '800', 216, 860); g.fillStyle = venceu ? COR.lima : COR.coral; g.fillText(linha2, 104, 722);
 

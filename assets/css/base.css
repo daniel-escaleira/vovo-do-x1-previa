@@ -270,6 +270,8 @@ h1, h2, h3, p, figure { margin: 0; }
 .formato { background: var(--verde); padding: 1.75rem 1.5rem 2rem; display: grid; gap: .75rem; align-content: start; }
 .formato .etiqueta { color: var(--coral); }
 @media (min-width: 60rem) { .formatos { grid-template-columns: repeat(3, 1fr); } }
+/* Lado a lado, etiqueta, título e texto começam na mesma altura em todos os cartões. */
+@media (min-width: 60rem) { .formato { grid-row: span 3; grid-template-rows: subgrid; } }
 
 /* ---------- Página em construção ---------- */
 .breve { min-height: 78vh; display: grid; align-items: center; padding-top: calc(var(--topo-altura) + 3rem); padding-bottom: 5rem; }
@@ -345,7 +347,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .cartao p:last-child { max-width: 32em; }
 @media (min-width: 48rem) { .cartoes { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 60rem) { .cartoes--4 { grid-template-columns: repeat(4, 1fr); } }
-@media (min-width: 48rem) { .formatos--2 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 48rem) { .formatos--2 { grid-template-columns: repeat(2, 1fr); } .formatos--2 .formato { grid-row: span 3; grid-template-rows: subgrid; } }
 
 /* ---------- Vocabulário ---------- */
 .vocabulario { display: grid; border-top: 2px solid var(--verde); margin: 0; }
@@ -370,7 +372,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .etapas p { grid-column: 2; max-width: 32em; }
 @media (min-width: 60rem) {
   .etapas { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
-  .etapas li { grid-template-columns: 1fr; border-bottom: 0; }
+  .etapas li { grid-template-columns: 1fr; border-bottom: 0; align-content: start; }
   .etapas p { grid-column: 1; }
 }
 

@@ -71,6 +71,7 @@
 
 /* ---------- Quadros ---------- */
 .formato__pergunta { margin-top: .35rem; padding-top: .85rem; border-top: 1px solid var(--linha-escura); font-style: italic; opacity: .85; }
+@media (min-width: 60rem) { .formatos--quadros .formato { grid-row: span 4; } }
 .formato .sem-caixa { text-transform: none; }
 .formato .sem-caixa em { color: var(--lima); }
 
